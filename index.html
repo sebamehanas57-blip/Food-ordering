@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Velvet Crumb — handcrafted cakes, desserts and café favourites.">
+<title>Velvet Crumb | Patisserie & Café</title>
+<style>
+:root{
+  --wine:#552334;--berry:#81384c;--rose:#f6e9e8;--cream:#fffaf4;
+  --ink:#2d2527;--muted:#796d6d;--gold:#c89a55;--line:#eaded8;
+  --white:#fff;--shadow:0 16px 45px rgba(64,31,39,.11)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+button,input,select,textarea{font:inherit}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1160px,92%);margin:auto}
+.topline{background:var(--wine);color:#f8e9e3;text-align:center;padding:7px 12px;font:600 .72rem Arial,sans-serif;letter-spacing:1.5px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,250,244,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:11px;color:var(--wine);font-size:1.24rem;font-weight:bold;letter-spacing:1.2px}
+.logo-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:1.25rem;color:var(--gold)}
+.logo small{display:block;font:600 .58rem Arial,sans-serif;letter-spacing:2.5px;color:var(--muted)}
+nav{display:flex;align-items:center;gap:27px;font:600 .83rem Arial,sans-serif;color:#5c4d50}
+nav a{transition:color .2s}nav a:hover{color:var(--berry)}
+.cart-pill{border:0;border-radius:30px;background:var(--wine);color:white;padding:10px 16px;cursor:pointer;font:700 .8rem Arial,sans-serif}
+.cart-pill span{background:var(--gold);color:#2d2020;border-radius:20px;padding:2px 7px;margin-left:5px}
+.hero{min-height:600px;display:flex;align-items:center;color:white;position:relative;overflow:hidden;background:
+linear-gradient(90deg,rgba(35,17,23,.88) 0%,rgba(50,23,31,.67) 48%,rgba(50,23,31,.15) 100%),
+url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=2000&q=90') center/cover}
+.hero-content{max-width:650px;padding:85px 0}
+.kicker{font:700 .72rem Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#f1cb91}
+h1{font-size:clamp(3rem,7vw,5.8rem);line-height:.99;letter-spacing:-2px;margin:17px 0 20px;font-weight:500}
+.hero p{font:1.05rem/1.8 Arial,sans-serif;color:#f4e8e5;max-width:510px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:4px;padding:14px 23px;background:var(--gold);color:#2e2020;font:700 .8rem Arial,sans-serif;letter-spacing:.5px;cursor:pointer;transition:transform .22s,background .22s,box-shadow .22s}
+.btn:hover{transform:translateY(-3px);background:#dfb875;box-shadow:0 10px 22px #0002}
+.btn-light{background:transparent;border-color:#f5e4d9;color:white}.btn-light:hover{background:white;color:var(--wine)}
+.intro-strip{background:#f1e4df;border-bottom:1px solid var(--line)}
+.strip-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;gap:20px;text-align:center}
+.strip-grid div{font:600 .8rem Arial,sans-serif;color:var(--wine);letter-spacing:.5px}
+.strip-grid b{display:block;font:italic 1.05rem Georgia;margin-bottom:3px}
+section{padding:82px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 38px}
+.overline{font:700 .68rem Arial,sans-serif;letter-spacing:2.5px;color:var(--berry);text-transform:uppercase}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:500;color:var(--wine);line-height:1.12;margin:9px 0 12px}
+.section-head p{font: .93rem/1.7 Arial,sans-serif;color:var(--muted);margin:0}
+.menu-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.menu-tabs a{border:1px solid #d9c4bd;padding:8px 16px;border-radius:30px;color:var(--wine);font:700 .75rem Arial,sans-serif;transition:.2s}
+.menu-tabs a:hover{background:var(--wine);color:white}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.food-card{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 5px 18px #4b263008;transition:transform .25s,box-shadow .25s}
+.food-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.food-photo{height:190px;overflow:hidden;position:relative}
+.food-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s}
+.food-card:hover .food-photo img{transform:scale(1.09)}
+.food-tag{position:absolute;top:12px;left:12px;background:#fffaf0;color:var(--wine);padding:5px 9px;border-radius:2px;font:700 .62rem Arial,sans-serif;letter-spacing:.8px}
+.food-info{padding:16px}
+.food-info h3{font-size:1.12rem;color:var(--wine);margin:0 0 5px}
+.food-info p{font: .78rem/1.55 Arial,sans-serif;color:var(--muted);min-height:38px;margin:0 0 13px}
+.food-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.price{font:700 1rem Arial,sans-serif;color:var(--wine)}
+.add-btn{border:0;border-radius:3px;background:var(--wine);color:white;padding:9px 12px;cursor:pointer;font:700 .7rem Arial,sans-serif;transition:.2s}
+.add-btn:hover{background:var(--gold);color:var(--ink)}
+.story{background:#f4e9e4}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.story-image{height:430px;width:100%;object-fit:cover;border-radius:4px;box-shadow:18px 18px 0 #e4cfc4}
+.story-copy p{font: .94rem/1.85 Arial,sans-serif;color:var(--muted)}
+.story-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.story-points div{padding:12px;background:#fff9f4;border-left:3px solid var(--gold);font:700 .78rem Arial,sans-serif;color:var(--wine)}
+.order-panel{background:white;border:1px solid var(--line);padding:24px;border-radius:8px;box-shadow:var(--shadow);max-width:850px;margin:0 auto}
+.order-head{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:15px}
+.order-head h3{color:var(--wine);margin:0;font-size:1.35rem}
+.cart-items{font: .85rem Arial,sans-serif;color:var(--muted);min-height:38px}
+.cart-line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.cart-total{display:flex;justify-content:space-between;font:700 1rem Arial,sans-serif;color:var(--wine);padding:15px 0}
+.order-actions{display:flex;gap:10px;flex-wrap:wrap}
+.reservation{background:linear-gradient(130deg,#542334,#79384a);color:white}
+.reservation .section-head h2{color:white}.reservation .section-head p{color:#ead9d7}.reservation .overline{color:#edc68b}
+.form-card{max-width:850px;margin:auto;background:#fffaf6;color:var(--ink);padding:30px;border-radius:8px;box-shadow:0 20px 50px #1c0c123d}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+label{font:700 .75rem Arial,sans-serif;color:var(--wine)}
+input,select,textarea{width:100%;border:1px solid #dfd0ca;border-radius:4px;padding:12px;background:white;color:var(--ink);outline:none;font: .88rem Arial,sans-serif}
+input:focus,select:focus,textarea:focus{border-color:var(--berry);box-shadow:0 0 0 3px #81384c18}
+textarea{min-height:85px;resize:vertical}
+.form-foot{font: .72rem/1.5 Arial,sans-serif;color:var(--muted);margin:14px 0 0}
+footer{background:#24171b;color:#d7c7c4;padding:35px 0}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-brand{color:white;font-size:1.1rem;letter-spacing:1px}.footer-row p{font: .75rem Arial,sans-serif;margin:5px 0}
+footer a{font:700 .75rem Arial,sans-serif;color:#e9c58e}
+@media(max-width:950px){.menu-grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:540px}.story-grid{gap:35px}}
+@media(max-width:650px){
+ .nav{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 0}.logo{font-size:1rem}
+ nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:.72rem}
+ .cart-pill{margin-left:auto;padding:9px 11px}.hero{min-height:530px;background-position:58% center}
+ .hero-content{padding:70px 0}.hero p{font-size:.94rem}
+ .strip-grid{grid-template-columns:1fr;gap:13px}.strip-grid div{border-bottom:1px solid #e4d2ca;padding-bottom:10px}
+ section{padding:58px 0}.menu-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .food-photo{height:145px}.food-info{padding:12px}.food-info h3{font-size:1rem}
+ .food-info p{font-size:.72rem;min-height:55px}.food-bottom{align-items:flex-start;flex-direction:column}
+ .add-btn{width:100%}.story-grid{grid-template-columns:1fr}.story-image{height:280px}
+ .story-points{gap:8px}.form-card{padding:20px 15px}.form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}.order-panel{padding:17px}
+}
+@media(max-width:390px){.menu-grid{grid-template-columns:1fr}.food-photo{height:190px}}
+</style>
+</head>
+<body>
+<div class="topline">HANDCRAFTED WITH LOVE · FRESHLY BAKED EVERY DAY</div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#home"><span class="logo-mark">V</span><span>VELVET CRUMB<small>PATISSERIE & CAFÉ</small></span></a>
+  <nav aria-label="Main navigation"><a href="#home">HOME</a><a href="#menu">OUR MENU</a><a href="#story">OUR STORY</a><a href="#reservation">RESERVATION</a></nav>
+  <a class="cart-pill" href="#order">Your order <span id="cartCount">0</span></a>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="wrap"><div class="hero-content">
+  <div class="kicker">A little slice of happiness</div>
+  <h1>Made to be<br>remembered.</h1>
+  <p>Beautiful cakes, delicate desserts and café favourites — freshly prepared, thoughtfully crafted and ready to make your day sweeter.</p>
+  <div class="actions"><a class="btn" href="#menu">EXPLORE THE MENU&nbsp; ↓</a><a class="btn btn-light" href="#reservation">BOOK A TABLE</a></div>
+ </div></div>
+</section>
+<div class="intro-strip"><div class="wrap strip-grid">
+ <div><b>Freshly prepared</b>Made in small batches every day</div>
+ <div><b>Made with care</b>Quality ingredients, lovely details</div>
+ <div><b>A moment to enjoy</b>For celebrations and everyday treats</div>
+</div></div>
+
+<section id="menu">
+ <div class="wrap">
+  <div class="section-head"><div class="overline">The good things</div><h2>Our signature menu</h2><p>Choose your favourite from our little collection of cakes, desserts and café classics.</p></div>
+  <div class="menu-tabs"><a href="#cakes">CAKES</a><a href="#desserts">DESSERTS</a><a href="#cafe">CAFÉ FAVOURITES</a></div>
+  <div class="menu-grid">
+   <article class="food-card" id="cakes"><div class="food-photo"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85" alt="Rich chocolate celebration cake"><span class="food-tag">BESTSELLER</span></div><div class="food-info"><h3>Velvet Chocolate Cake</h3><p>Deep cocoa sponge with silky chocolate frosting.</p><div class="food-bottom"><span class="price">₹520</span><button class="add-btn" data-name="Velvet Chocolate Cake" data-price="520">ADD TO ORDER +</button></div></div></article>
+   <article class="food-card"><div class="food-photo"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=85" alt="Fresh strawberry cake"><span class="food-tag">FRESH PICK</span></div><div class="food-info"><h3>Strawberry Cloud Cake</h3><p>Soft vanilla layers with strawberry cream.</p><div class="food-bottom"><span class="price">₹480</span><button class="add-btn" data-name="Strawberry Cloud Cake" data-price="480">ADD TO ORDER +</button></div></div></article>
+   <article class="food-card"><div class="food-photo"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=85" alt="Creamy dessert in a glass"><span class="food-tag">HOUSE FAVOURITE</span></div><div class="food-info"><h3>Classic Tiramisu</h3><p>Coffee-soaked layers with a cocoa finish.</p><div class="food-bottom"><span class="price">₹260</span><button class="add-btn" data-name="Classic Tiramisu" data-price="260">ADD TO ORDER +</button></div></div></article>
+   <article class="food-card"><div class="food-photo"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=85" alt="Freshly baked croissants"><span class="food-tag">BAKED TODAY</span></div><div class="food-info"><h3>Butter Croissant</h3><p>Golden, flaky pastry with a buttery centre.</p><div class="food-bottom"><span class="price">₹150</span><button class="add-btn" data-name="Butter Croissant" data-price="150">ADD TO ORDER +</button></div></div></article>
+   <article class="food-card" id="desserts"><div class="food-photo"><img src="chocolate-donuts-main.jpg" alt="Glazed dessert doughnuts" onerror="this.src='https://images.unsplash.com/photo-1551024506-0cc9a3e6b1a5?auto=format&fit=crop&w=700&q=85'"></div><div class="food-info"><h3>Glazed Mini Donuts</h3><p>Soft little treats finished with a sweet glaze.</p><div class="food-bottom"><span class="price">₹180</span><button class="add-btn" data-name="Glazed Mini Donuts" data-price="180">ADD TO ORDER +</button></div></div></article>
+   <article class="food-card"><div class="food-photo"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=700&q=85" alt="Cupcakes with frosting"></div><div class="food-info"><h3>Vanilla Dream Cupcake</h3><p>Fluffy vanilla sponge with whipped frosting.</p><div class="food-bottom"><span class="price">₹120</span><button class="add-btn" data-name="Vanilla Dream Cupcake" data-price="120">ADD TO ORDER +</button></div></div></article>
+   <article class="food-card" id="cafe"><div class="food-photo"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=85" alt="Freshly prepared cappuccino"></div><div class="food-info"><h3>Velvet Cappuccino</h3><p>Espresso with smooth steamed milk foam.</p><div class="food-bottom"><span class="price">₹160</span><button class="add-btn" data-name="Velvet Cappuccino" data-price="160">ADD TO ORDER +</button></div></div></article>
+   <article class="food-card"><div class="food-photo"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=85" alt="Fresh café sandwich"></div><div class="food-info"><h3>Garden Café Sandwich</h3><p>Toasted bread with fresh vegetables and cheese.</p><div class="food-bottom"><span class="price">₹220</span><button class="add-btn" data-name="Garden Café Sandwich" data-price="220">ADD TO ORDER +</button></div></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="story" id="story"><div class="wrap story-grid">
+ <img class="story-image" src="https://images.unsplash.com/photo-1556217477-d325251ece38?auto=format&fit=crop&w=1000&q=85" alt="Artisan baker preparing a cake">
+ <div class="story-copy"><div class="overline">A sweeter kind of tradition</div><h2>Small details.<br>Lovely memories.</h2>
+ <p>At Velvet Crumb, we believe the best moments deserve something special. Our sample menu brings together comforting café favourites and celebration-worthy desserts in one welcoming place.</p>
+ <div class="story-points"><div>✦ Thoughtful recipes</div><div>✦ Freshly baked treats</div><div>✦ Made for sharing</div><div>✦ A warm café mood</div></div>
+ <a class="btn" href="#menu">DISCOVER THE MENU</a></div>
+</div></section>
+
+<section id="order"><div class="wrap">
+ <div class="section-head"><div class="overline">Your treats, together</div><h2>Your order basket</h2><p>Add items from the menu and review your selection here.</p></div>
+ <div class="order-panel"><div class="order-head"><h3>Selected delights</h3><span id="itemLabel" style="font: .75rem Arial,sans-serif;color:#796d6d">0 items</span></div>
+ <div class="cart-items" id="cartItems">Your basket is waiting for something delicious.</div>
+ <div class="cart-total"><span>Estimated total</span><span id="cartTotal">₹0</span></div>
+ <div class="order-actions"><button class="btn" id="checkoutBtn" type="button">CONTINUE ORDER</button><button class="btn" id="clearBtn" type="button" style="background:#eee3de">CLEAR BASKET</button></div>
+ <p class="form-foot">Demo ordering basket only. No payment is collected and no order is transmitted.</p>
+ </div>
+</div></section>
+
+<section class="reservation" id="reservation"><div class="wrap">
+ <div class="section-head"><div class="overline">Come spend a little time with us</div><h2>Reserve your table</h2><p>Planning a catch-up or a celebration? Send a reservation request below.</p></div>
+ <div class="form-card"><form id="bookingForm">
+  <div class="form-grid">
+   <div class="field"><label for="guest">YOUR NAME *</label><input id="guest" name="guest" type="text" minlength="2" placeholder="Full name" required></div>
+   <div class="field"><label for="mobile">PHONE NUMBER *</label><input id="mobile" name="mobile" type="tel" pattern="[0-9]{10}" title="Enter a 10-digit phone number" placeholder="10-digit mobile number" required></div>
+   <div class="field"><label for="date">DATE *</label><input id="date" name="date" type="date" required></div>
+   <div class="field"><label for="time">PREFERRED TIME *</label><select id="time" name="time" required><option value="">Choose a time</option><option>10:00 AM</option><option>11:30 AM</option><option>01:00 PM</option><option>03:00 PM</option><option>05:00 PM</option><option>06:30 PM</option><option>08:00 PM</option></select></div>
+   <div class="field"><label for="people">NUMBER OF GUESTS *</label><select id="people" name="people" required><option value="">Select guests</option><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option></select></div>
+   <div class="field"><label for="occasion">OCCASION</label><select id="occasion" name="occasion"><option>Just visiting</option><option>Birthday</option><option>Anniversary</option><option>Family gathering</option><option>Other</option></select></div>
+   <div class="field full"><label for="notes">SPECIAL REQUEST (OPTIONAL)</label><textarea id="notes" name="notes" placeholder="Any details you'd like us to know?"></textarea></div>
+  </div>
+  <div class="actions"><button class="btn" type="submit">REQUEST RESERVATION</button><button class="btn" type="reset" style="background:#eee3de">RESET</button></div>
+  <p class="form-foot">This is a front-end student project. The form validates entries but does not send or store reservation details.</p>
+ </form></div>
+</div></section>
+</main>
+<footer><div class="wrap footer-row"><div><div class="footer-brand">VELVET CRUMB · PATISSERIE & CAFÉ</div><p>Handcrafted moments, one bite at a time.</p></div><p>© 2026 Velvet Crumb. Website concept for educational use.</p><a href="#home">BACK TO TOP ↑</a></div></footer>
+
+<script>
+const basket = [];
+
+const money = amount =>
+    "₹" + amount.toLocaleString("en-IN");
+
+// ADD TO ORDER
+document.querySelectorAll(".add-btn").forEach(button => {
+    button.addEventListener("click", () => {
+
+        const name = button.dataset.name;
+        const price = Number(button.dataset.price);
+
+        const existing = basket.find(
+            item => item.name === name
+        );
+
+        if (existing) {
+            existing.qty++;
+        } else {
+            basket.push({
+                name: name,
+                price: price,
+                qty: 1
+            });
+        }
+
+        renderBasket();
+
+        button.textContent = "ADDED ✓";
+
+        setTimeout(() => {
+            button.textContent = "ADD TO ORDER +";
+        }, 1000);
+    });
+});
+
+
+// UPDATE SELECTED DELIGHTS
+function renderBasket() {
+
+    const items = document.getElementById("cartItems");
+
+    const count = basket.reduce(
+        (sum, item) => sum + item.qty, 0
+    );
+
+    const total = basket.reduce(
+        (sum, item) => sum + item.price * item.qty, 0
+    );
+
+    document.getElementById("cartCount").textContent = count;
+
+    document.getElementById("itemLabel").textContent =
+        count + " item" + (count === 1 ? "" : "s");
+
+    document.getElementById("cartTotal").textContent =
+        money(total);
+
+    items.innerHTML = "";
+
+    if (basket.length === 0) {
+        items.textContent =
+            "Your basket is waiting for something delicious.";
+        return;
+    }
+
+    basket.forEach((item, index) => {
+
+        const line = document.createElement("div");
+        line.className = "cart-line";
+
+        const name = document.createElement("span");
+        name.textContent =
+            item.name + " × " + item.qty;
+
+        const controls = document.createElement("span");
+
+        const minus = document.createElement("button");
+        minus.textContent = "−";
+        minus.type = "button";
+
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.type = "button";
+
+        const price = document.createElement("strong");
+        price.textContent = money(item.price * item.qty);
+
+        const remove = document.createElement("button");
+        remove.textContent = " × ";
+        remove.type = "button";
+
+        [minus, plus, remove].forEach(button => {
+            button.style.cssText =
+                "border:0;background:#f6e9e8;color:#552334;" +
+                "padding:5px 10px;margin:3px;cursor:pointer;" +
+                "border-radius:4px;font-weight:bold";
+        });
+
+        minus.addEventListener("click", () => {
+            item.qty--;
+
+            if (item.qty <= 0) {
+                basket.splice(index, 1);
+            }
+
+            renderBasket();
+        });
+
+        plus.addEventListener("click", () => {
+            item.qty++;
+            renderBasket();
+        });
+
+        remove.addEventListener("click", () => {
+            basket.splice(index, 1);
+            renderBasket();
+        });
+
+        controls.append(minus, plus, price, remove);
+
+        line.append(name, controls);
+
+        items.appendChild(line);
+    });
+}
+
+
+// CLEAR BASKET
+document.getElementById("clearBtn")
+.addEventListener("click", () => {
+
+    if (basket.length === 0) {
+        alert("Your basket is already empty!");
+        return;
+    }
+
+    if (confirm("Do you want to clear your basket?")) {
+        basket.length = 0;
+        renderBasket();
+        alert("Your basket has been cleared!");
+    }
+});
+
+
+// CONTINUE ORDER
+document.getElementById("checkoutBtn")
+.addEventListener("click", () => {
+
+    if (basket.length === 0) {
+        alert("Please add products to your basket first!");
+        return;
+    }
+
+    let summary = "VELVET CRUMB ORDER SUMMARY\n\n";
+
+    basket.forEach(item => {
+        summary += item.name +
+            "\nQuantity: " + item.qty +
+            "\nPrice: " + money(item.price * item.qty) +
+            "\n\n";
+    });
+
+    const total = basket.reduce(
+        (sum, item) => sum + item.price * item.qty, 0
+    );
+
+    summary += "TOTAL AMOUNT: " + money(total);
+
+    alert(summary);
+});
+
+
+// RESERVATION FORM
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+    }
+
+    alert(
+        "Thank you for choosing Velvet Crumb!\n\n" +
+        "Your reservation request has been validated."
+    );
+
+    this.reset();
+});
+
+
+// SET TODAY AS THE EARLIEST RESERVATION DATE
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+const localDate =
+    today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+dateInput.min = localDate;
+
+
+// INITIALIZE BASKET
+renderBasket();
+
+</script>
